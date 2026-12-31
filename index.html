@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Favourite Person ❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: radial-gradient(ellipse at top, #351044, #100719 65%, #05030c);
+  color:white;
+  font-family: Georgia, serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+canvas {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.content {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:750px;
+  margin:auto;
+  padding:75px 22px 55px;
+}
+
+.small {
+  color:#ffb6d9;
+  letter-spacing:5px;
+  font:12px Arial,sans-serif;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(45px, 12vw, 85px);
+  margin:22px 0 8px;
+  background:linear-gradient(90deg,#fff1b8,#ff9bc9,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 35px #ff79b755;
+}
+
+.year {
+  font-size:clamp(60px,18vw,110px);
+  color:#ffd98a;
+  text-shadow:0 0 30px #ffb34799;
+  letter-spacing:8px;
+}
+
+.subtitle {
+  font-size:19px;
+  color:#f5c8df;
+  line-height:1.7;
+  margin:20px auto 30px;
+}
+
+.heart {
+  font-size:55px;
+  display:inline-block;
+  animation:heartbeat 1.2s infinite;
+  filter:drop-shadow(0 0 15px #ff4b91);
+}
+
+@keyframes heartbeat {
+  50% { transform:scale(1.25); }
+}
+
+.glass {
+  background:#ffffff0d;
+  border:1px solid #ffffff25;
+  border-radius:24px;
+  padding:30px 22px;
+  margin:28px 0;
+  box-shadow:0 0 45px #ff69b31c;
+  backdrop-filter:blur(12px);
+}
+
+h2 {
+  color:#ffd4e8;
+  margin-bottom:18px;
+  font-size:27px;
+}
+
+.message {
+  color:#f9e5f0;
+  font-size:18px;
+  line-height:1.9;
+}
+
+button {
+  background:linear-gradient(135deg,#ff5b9e,#b34bca);
+  border:1px solid #ffffff55;
+  color:white;
+  padding:16px 25px;
+  border-radius:40px;
+  font-size:16px;
+  cursor:pointer;
+  margin:12px 5px;
+  box-shadow:0 5px 25px #ff4b914d;
+  transition:.3s;
+}
+
+button:hover { transform:scale(1.06); }
+
+#letter {
+  display:none;
+  animation:appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.photo {
+  width:100%;
+  max-width:350px;
+  max-height:400px;
+  object-fit:cover;
+  border-radius:20px;
+  border:3px solid #ffb6d9;
+  box-shadow:0 0 30px #ff69b366;
+  margin:15px auto;
+  display:block;
+}
+
+.photo-placeholder {
+  border:1px dashed #ffb6d9;
+  border-radius:15px;
+  padding:35px 15px;
+  color:#f6c6dd;
+  margin:15px 0;
+  line-height:1.7;
+}
+
+.footer {
+  color:#d9a8c7;
+  font:13px Arial,sans-serif;
+  margin-top:35px;
+  letter-spacing:1px;
+}
+
+.sparkle {
+  position:fixed;
+  z-index:1;
+  pointer-events:none;
+  animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform:translateY(0) scale(1); opacity:1; }
+  to { transform:translateY(-110vh) scale(.2); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+<canvas id="sky"></canvas>
+
+<div class="content">
+
+  <div class="small">A little surprise for my favourite person</div>
+
+  <div class="heart">❤️</div>
+
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+
+  <p class="subtitle">
+    New year, new memories, new dreams...<br>
+    But the same person I want beside me. 🥹
+  </p>
+
+  <div class="glass">
+    <h2>To My Chunna 💗</h2>
+    <p class="message">
+      Before this year begins, I just want you to know
+      how special you are to me. You make my ordinary
+      days beautiful and my happiest moments even
+      more unforgettable.
+      <br><br>
+      I don't know what the future holds, but I hope
+      it holds countless beautiful moments for us.
+      More laughter, more hugs, more adventures,
+      and more reasons to fall in love with you.
+      <br><br>
+      You are my favourite chapter, and I hope
+      our story never ends. ❤️
+    </p>
+  </div>
+
+  <button onclick="openLetter()">💌 Open Your Secret Letter</button>
+
+  <div class="glass" id="letter">
+    <h2>My Dearest Love... 🥺</h2>
+    <p class="message">
+      If I could make one wish this New Year,
+      it would be to see you happy every single day.
+      <br><br>
+      Thank you for being my smile, my comfort,
+      and my favourite person.
+      <br><br>
+      No matter how many years pass, I want to
+      keep choosing you, supporting you, and
+      making beautiful memories with you.
+      <br><br>
+      I hope 2027 brings you success, happiness,
+      good health and everything your heart desires.
+      <br><br>
+      And I hope I get to be a part of all of it.
+      <br><br>
+      **I LOVE YOU SO MUCH!** ❤️
+      <br><br>
+      Forever yours,
+      <br>
+      Your sweet little girl
+    </p>
+  </div>
+
+  <div class="glass">
+    <h2>Our Little Universe 🌙</h2>
+    <div class="photo-placeholder" id="photoBox">
+      📸 Add your favourite picture together!<br>
+      Upload a photo named <b>couple.jpg</b>
+      beside this HTML file.
+    </div>
+    <img class="photo" src="couple.jpg"
+         alt="Our favourite memory"
+         onerror="this.style.display='none'">
+    <p class="message">
+      My favourite place is wherever you are. 💕
+    </p>
+  </div>
+
+  <div class="glass">
+    <h2>A Wish For Us ✨</h2>
+    <p class="message">
+      12 months of happiness,<br>
+      infinty weeks of togetherness,<br>
+      365 days of love,<br>
+      and countless beautiful memories! ❤️
+    </p>
+    <button onclick="fireworks()">🎆 Make A Wish!</button>
+    <button onclick="toggleMusic()" id="musicBtn">
+      🎵 Play Romantic Music
+    </button>
+  </div>
+
+  <div class="heart">💖</div>
+  <p class="subtitle">
+    Here's to another year of US. 🥂
+  </p>
+
+  <div class="footer">
+    MADE WITH ALL MY LOVE • HAPPY NEW YEAR 2027
+  </div>
+</div>
+
+<script>
+// STAR BACKGROUND
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  stars = Array.from({length:130}, () => ({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.8,
+    a:Math.random()
+  }));
+}
+resize();
+window.addEventListener("resize",resize);
+
+function drawStars() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s => {
+    s.a += (Math.random()-.5)*.04;
+    s.a = Math.max(.15,Math.min(1,s.a));
+    ctx.fillStyle = `rgba(255,220,240,${s.a})`;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// SECRET LETTER
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.scrollIntoView({behavior:"smooth",block:"center"});
+  fireworks();
+}
+
+// FLOATING HEARTS
+function heart() {
+  const h = document.createElement("div");
+  h.className="sparkle";
+  h.innerHTML=["❤️","💕","💗","✨","💖"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="-30px";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,650);
+
+// FIREWORKS
+function fireworks() {
+  for(let j=0;j<9;j++) {
+    setTimeout(()=>{
+      const x=Math.random()*canvas.width;
+      const y=Math.random()*canvas.height*.65;
+      for(let i=0;i<30;i++) {
+        const p=document.createElement("div");
+        p.innerHTML="✦";
+        p.style.position="fixed";
+        p.style.left=x+"px";
+        p.style.top=y+"px";
+        p.style.color=["#ffd166","#ff8fc7","#fff","#c9a0ff"][i%4];
+        p.style.fontSize="17px";
+        p.style.zIndex="5";
+        p.style.pointerEvents="none";
+        document.body.appendChild(p);
+        const angle=Math.PI*2*i/30;
+        const distance=50+Math.random()*100;
+        p.animate([
+          {transform:"translate(0,0) scale(1)",opacity:1},
+          {transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px) scale(0)`,opacity:0}
+        ],{duration:1000,easing:"ease-out"});
+        setTimeout(()=>p.remove(),1100);
+      }
+    },j*250);
+  }
+}
+
+// GENTLE ORIGINAL SYNTH MUSIC
+let audioCtx=null, musicOn=false, musicTimer=null;
+let musicNodes=[];
+
+function toggleMusic() {
+  if(musicOn) {
+    clearInterval(musicTimer);
+    musicNodes.forEach(n=>{try{n.stop()}catch(e){}});
+    musicNodes=[];
+    musicOn=false;
+    document.getElementById("musicBtn").innerText="🎵 Play Romantic Music";
+    return;
+  }
+
+  audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();
+  musicOn=true;
+  document.getElementById("musicBtn").innerText="⏸ Stop Music";
+
+  const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+  let index=0;
+
+  musicTimer=setInterval(()=>{
+    if(!musicOn)return;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type="sine";
+    osc.frequency.value=notes[index++%notes.length];
+    gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.1);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.3);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime+1.4);
+    musicNodes.push(osc);
+    if(musicNodes.length>15) musicNodes.shift();
+  },550);
+}
+</script>
+
+</body>
+</html>
